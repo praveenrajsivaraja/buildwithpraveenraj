@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1f3a">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Websites, mobile apps and enterprise applications for businesses in Chennai — domain, hosting, storage and maintenance handled for you, everything in your own name. By Praveenraj Sivaraja, 6+ years of experience.">
@@ -1019,6 +1019,73 @@ img,svg,video{max-width:100%}
  .chat-fab,.chat-panel:not([hidden]),.show-panel.active,.section-swipe{animation:none}
  .ripple-ink{display:none}
  .mobile-pill-nav .pill-indicator{transition:none}}
+</style>
+
+<style id="mobile-width-v3">
+/* ===== Mobile width v3 (01:22 IST): layout viewport wider than
+   iPhone screen. Root causes: bare 1fr grid tracks (min-content
+   sizing) in hero-actions/stats/service-chips, nowrap button and
+   brand text, pill menu centred with left:50%+transform+width,
+   and overflow-x:hidden on html/body breaking position:fixed
+   (Ask Buddy FAB stuck at page end). Fix min-content everywhere
+   on mobile; clip overflow on sections, not html/body. ===== */
+@media(max-width:860px){
+ html,body{width:100%;max-width:100%;overflow-x:visible}
+ body{position:relative}
+ main,.site-header,.site-footer,main>section{overflow-x:clip;max-width:100%}
+ *,*::before,*::after{box-sizing:border-box;min-width:0}
+ .container{width:100%;max-width:100%;padding-left:16px;padding-right:16px;margin-inline:auto}
+ /* every grid track shrinkable */
+ .hero-grid,.card-grid,.steps,.support-grid,.packages,.trust-grid,
+ .form-grid,.services-grid,.projects-grid,.about-grid,.contact-grid,
+ .design-panel{grid-template-columns:minmax(0,1fr)!important;max-width:100%}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .service-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .hero-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%}
+ @media(min-width:601px){
+  .card-grid,.steps,.support-grid,.packages,.trust-grid{
+   grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ /* no nowrap min-content anywhere on mobile */
+ .brand strong,.brand small,.brand-sub-full,.hero-actions .btn-lg,
+ .btn,.service-eyebrow,.service-card h3,.service-sub,.show-tab,
+ .project-domain,.footer-bottom a,.contact-card strong{
+  white-space:normal!important;overflow-wrap:break-word}
+ .hero-actions .btn-lg{width:100%;min-width:0;padding:0 8px;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;text-align:center;line-height:1.2}
+ .hero-actions .btn-lg svg{flex:none;width:16px;height:16px}
+ .hero h1{font-size:clamp(30px,8.8vw,42px);overflow-wrap:break-word}
+ .hero h1 .h-line{display:block}
+ .hero-pill{max-width:100%}
+ .trust-row li{min-width:0}
+ .show-tabs{display:flex;width:100%;max-width:100%}
+ .show-tab{flex:1 1 0;min-width:0;padding:8px 2px;font-size:12px}
+ .show-actions{display:flex;width:100%}
+ .show-btn{flex:1 1 0;min-width:0;white-space:normal;text-align:center}
+ .stat{padding:12px 2px}.stat small{overflow-wrap:break-word;line-height:1.3}
+ .service-chips span,.project-chips span{min-width:0;overflow-wrap:break-word}
+ .footer-bottom{flex-wrap:wrap}.footer-bottom a{overflow-wrap:anywhere}
+ .footer-brand,.footer-top{min-width:0;max-width:100%}
+ img,svg,video,iframe{max-width:100%}
+ /* pill menu: anchored both sides, no centring transform */
+ .mobile-pill-nav{left:10px;right:10px;width:auto;max-width:440px;
+  margin-inline:auto;transform:none}
+ .mobile-pill-nav a.pill-link{flex:1 1 0;min-width:0;font-size:12px;
+  padding:10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mobile-pill-nav .pill-badge{width:34px;height:34px;flex:none}
+ /* Ask Buddy: truly fixed bottom-right, always visible */
+ .chat-fab{position:fixed;left:auto;right:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  margin:0;transform:none;z-index:90;max-width:calc(100% - 32px)}
+ .chat-fab:active{transform:scale(.96)}
+ .chat-panel{position:fixed;left:12px;right:12px;width:auto;
+  max-width:none;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  max-height:calc(100dvh - 24px);z-index:91}
+}
+@media(max-width:380px){
+ .mobile-pill-nav a.pill-link{font-size:11px}
+ .mobile-pill-nav .pill-badge{width:30px;height:30px}
+ .hero-actions .btn-lg{font-size:13.5px}}
 </style>
 </head>
 <body>
