@@ -17,7 +17,7 @@ const EXAMPLES = {
     kicker: "Dry fruits & spices · Chennai",
     title: "Fresh dry fruits, delivered to your home",
     text: "See our full price list, order on WhatsApp, and get same-day delivery in your area.",
-    chips: ["Almonds ₹—/kg", "Cashews", "Dates", "Spices", "Combo packs"],
+    chips: ["Almonds", "Cashews", "Dates", "Spices", "Combo packs"],
     cta: "💬 Order on WhatsApp"
   },
   clinic: {
