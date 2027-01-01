@@ -1,7 +1,7 @@
 :root{
   --navy:#0e2a47; --navy-2:#12365c; --teal:#0e7c7b; --teal-dark:#0a5f5e;
-  --amber:#f2a81d; --ink:#1c2b3a; --muted:#5a6b7b; --bg:#f6f9fb; --card:#ffffff;
-  --line:#e2eaf0; --whatsapp:#1faa55; --radius:16px;
+  --amber:#f2a81d; --ink:#1c2b3a; --muted:#52687c; --bg:#e9f1f6; --card:#ffffff;
+  --line:#d7e3ec; --whatsapp:#1faa55; --radius:16px;
   --shadow:0 10px 30px rgba(14,42,71,.10);
 }
 *{box-sizing:border-box}
@@ -37,9 +37,18 @@ h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin:0 0 1rem}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--navy)}
 
 /* Hero */
-.hero{max-width:1100px;margin:0 auto;padding:3.4rem 1.2rem 2.4rem;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
-.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);margin:.4rem 0 1rem}
-.lead{font-size:1.12rem;color:var(--muted)}
+.hero{margin:0;padding:3.6rem max(1.2rem,calc((100vw - 1100px)/2)) 3rem;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;color:#eaf2f8;background:radial-gradient(900px 480px at 85% -10%,rgba(242,168,29,.28),transparent 60%),radial-gradient(800px 520px at -10% 110%,rgba(18,163,162,.35),transparent 60%),linear-gradient(135deg,#0a2138 0%,var(--navy) 45%,#0b3d4a 100%)}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);margin:.4rem 0 1rem;color:#fff}
+.hero .eyebrow{color:var(--amber)}
+.lead{font-size:1.12rem;color:#cfe0ee}
+.hero .btn-primary{background:#12a3a2}
+.hero .btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.hero .trust-row{color:#cfe0ee}
+.hero .trust-row li::before{color:var(--amber)}
+.hero .examples-label{color:#cfe0ee}
+.hero .example-tabs button{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.35);color:#fff}
+.hero .example-tabs button[aria-selected="true"]{background:var(--amber);border-color:var(--amber);color:#3a2703}
+.hero .browser-mock{box-shadow:0 24px 50px rgba(0,0,0,.35)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 1rem}
 .trust-row{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;list-style:none;padding:0;margin:0;color:var(--muted);font-size:.92rem}
 .trust-row li::before{content:"✓ ";color:var(--teal);font-weight:800}
